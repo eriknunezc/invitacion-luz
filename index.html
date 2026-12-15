@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Una invitación para Luz</title>
-<meta name="claude:search" content="Página interactiva de invitación a una cita con estética de K-drama nocturno y pétalos cayendo. La persona elige momento del día, ciudad y actividad, y responde una solicitud de aprobación con aire de alerta bancaria. Termina con un resumen que se envía por WhatsApp o se copia. También se conoce como página para pedir una cita.">
+<meta name="claude:search" content="Pagina para luz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -255,7 +255,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="eyebrow">Próximo episodio</p>
       <p class="ep">La cita</p>
       <p class="muted">Prometo menos peleas escolares que en Así aprenderás y más postre.</p>
-      <p class="soon">Continuará... si tú quieres. 💜</p>
+      <p class="soon">Continuará... si tú quieres.</p>
     <button class="star" id="star" type="button" aria-label="Hay algo más. Toca la estrella."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.2 14.8L44 24l-14.8 5.2L24 44l-5.2-14.8L4 24l14.8-5.2z"/></svg></button>
     </div>
     <textarea class="txt" id="fallback" readonly hidden aria-label="Respuesta para copiar"></textarea>
@@ -289,7 +289,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <script>
 (function(){
-  /* Si pones tu número aquí (con lada, sin signos, ej. 5217221234567), el botón abre tu chat directo. */
   var WHATSAPP = "527293381445";
 
   var state = {momento:"",lugar:"",actividad:""};
@@ -309,7 +308,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
   function go(delta){ show(order[order.indexOf(current)+delta]); }
 
-  /* Código que se escribe solo */
   var lines = [
     '<span class="c">// compilé esto para ti</span>',
     '<span class="k">function</span> invitar(luz) {',
@@ -351,7 +349,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   /* Botón "Rechazar" que se escapa */
   var yes = document.getElementById("yes"), no = document.getElementById("no");
   var dodges = 0, MAX = 4;
-  var LABELS = ["¿Segura? 👀","¿Ni por un postre? 🍰","Última revisión de fraude 🔍","Ok, ya: aprobar 💗"];
+  var LABELS = ["¿Segura? 👀","¿Ni por un postre? 🍰","Última revisión de fraude 🔍","Ok, ya: aprobar"];
   function dodge(){
     dodges++;
     no.textContent = LABELS[dodges-1];
@@ -508,9 +506,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     flower:'<svg class="orn orn-flower" viewBox="0 0 48 48" aria-hidden="true">'+petal(0)+petal(72)+petal(144)+petal(216)+petal(288)+'<circle class="core" cx="24" cy="24" r="4"/></svg>'
   };
   var CH = [
-    {kind:"intro", eyebrow:"El capítulo que comenzó antes de esta invitación", title:"Has desbloqueado una historia secreta", ps:["«Algunas historias comienzan mucho antes de que nos demos cuenta...»","Una pequeña historia escondida entre líneas."], btn:"Abrir la historia →"},
-    {orn:"star", eyebrow:"Capítulo I", title:"Una mirada desde el segundo piso", ps:["Hay algo que probablemente nunca te conté...","La primera vez que te vi fue desde el segundo piso de la prepa.","Recuerdo que me pareciste tan bonita que pensé: «Tengo que encontrar la manera de hablar con ella».","Y bueno, de alguna manera lo conseguí.","Lo que no imaginaba entonces era que terminaríamos compartiendo momentos que, incluso después de tanto tiempo, seguiría recordando con una sonrisa."], btn:"Continuar la historia →"},
-    {orn:"heart", eyebrow:"Capítulo II", title:"Un pasillo, dos personas y un recuerdo", ps:["Hay un momento de la prepa que todavía recuerdo con muchísimo cariño.","Estábamos sentados en aquel pasillo, platicando, cuando de pronto te acercaste un poquito... y yo también.","Y así, casi sin decir nada, nos dimos nuestro primer beso.","No sé si tú todavía lo recuerdes, pero para mí fue uno de esos momentos bonitos que se quedan guardados sin que uno se dé cuenta.","Y aunque han pasado tantos años, todavía me hace sonreír recordarlo."], btn:"Hay algo más que quiero contarte →"},
+    {kind:"intro", eyebrow:"El capítulo que comenzó antes de esta invitación", title:"Has desbloqueado una historia secreta", ps:["Algunas historias comienzan mucho antes de que nos demos cuenta...","Una pequeña historia escondida entre líneas."], btn:"Abrir la historia →"},
+    {orn:"star", eyebrow:"Capítulo I", title:"Una mirada desde el segundo piso", ps:["Hay algo que probablemente nunca te conté...","La primera vez que te vi fue desde el segundo piso de la prepa.","Recuerdo que me pareciste tan bonita que pensé: "Tengo que encontrar la manera de hablar con ella".","Y bueno, de alguna manera lo conseguí.","Lo que no imaginaba entonces era que terminaríamos compartiendo momentos que, incluso después de tanto tiempo, seguiría recordando con una sonrisa."], btn:"Continuar la historia →"},
+    {orn:"heart", eyebrow:"Capítulo II", title:"Un pasillo, dos personas y un recuerdo", ps:["Hay un momento de la prepa que todavía recuerdo con muchísimo cariño.","Estábamos sentados en aquel pasillo del segundo piso sentados, platicando, cuando de pronto te acercaste un poquito... y yo también.","Y así, casi sin decir nada, nos dimos nuestro primer beso.","No sé si tú todavía lo recuerdes, pero para mí fue uno de esos momentos bonitos que se quedan guardados sin que uno se dé cuenta.","Y aunque han pasado tantos años, todavía me hace sonreír recordarlo."], btn:"Hay algo más que quiero contarte →"},
     {orn:"flower", eyebrow:"Capítulo III", title:"Lo bonito de volver a coincidir", ps:["Desde aquellos días han pasado muchas cosas.","El tiempo siguió su curso, nuestros caminos tomaron rumbos diferentes y cada uno vivió su propia historia.","Seguramente ya no somos las mismas personas que se conocieron en aquellos pasillos.","Y ¿sabes qué? Eso también me parece bonito.","Porque aunque guardo con mucho cariño los recuerdos de aquella época, también me da ilusión descubrir quién eres hoy.","Conocer tus nuevas historias, saber qué cosas te hacen sonreír, qué te apasiona y todas esas pequeñas cosas que hacen que seas tú.","Sin prisas, sin expectativas y sin querer adelantar capítulos.","Simplemente con ganas de volver a coincidir contigo."], btn:"Descubrir el último secreto"},
     {kind:"epilogue", eyebrow:"Epílogo", title:"Una historia por descubrir", quote:"«Esta vez no quiero imaginar cómo habría sido nuestra historia. Prefiero descubrir cómo podría ser conocernos otra vez.»", ps:["Y si la vida nos regala la oportunidad de escribir un nuevo capítulo, me encantaría descubrirlo contigo."], pd:"P. D. Si llegaste hasta aquí, acabas de descubrir uno de los secretos mejor guardados de esta invitación.", btn:"Volver a nuestra invitación"}
   ];
