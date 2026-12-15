@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una invitación para Luz</title>
+<meta name="claude:search" content="Página interactiva de invitación a una cita con estética de K-drama nocturno y pétalos cayendo. La persona elige momento del día, ciudad y actividad, y responde una solicitud de aprobación con aire de alerta bancaria. Termina con un resumen que se envía por WhatsApp o se copia. También se conoce como página para pedir una cita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: una sola columna centrada, una escena por pantalla, como capítulos de un drama. */
+:root{
+  --ink:#150f2b; --plum:#2d1840; --blossom:#ffa8c0; --lantern:#ffd98e; --mist:#f1eaf8; --muted:#b9adcc;
+  --line:rgba(255,168,192,.28); --card:rgba(255,255,255,.06);
+  --display:"Gowun Batang",Georgia,"Times New Roman",serif; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--ink);background-image:radial-gradient(circle at 78% 8%,rgba(255,217,142,.18),transparent 22%),linear-gradient(180deg,#150f2b 0%,#2d1840 70%,#4a2250 100%);background-attachment:fixed;color:var(--mist);font-family:var(--body);font-size:17px;line-height:1.55}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 64px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:2.3rem}
+h2{font-size:1.6rem}
+p{margin:0 0 1em;max-width:65ch}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lantern);margin:0 0 .8em;font-weight:700}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lantern);outline-offset:3px}
+.progress{display:flex;gap:8px;margin:0 0 28px}
+.progress i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .3s}
+.progress i.on{background:var(--blossom)}
+.scene[hidden]{display:none}
+.scene{animation:rise .5s ease both}
+@keyframes rise{from{opacity:.0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 26px;font-weight:700;background:var(--blossom);color:#3a1236;min-height:48px;transition:transform .15s, filter .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;filter:none}
+.btn.ghost{background:transparent;color:var(--mist);border:1.5px solid var(--line)}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.link{background:none;border:0;padding:8px 2px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:.92rem}
+.egg{position:fixed;inset:0;z-index:20;display:flex;overflow-y:auto;padding:18px;background:rgba(10,6,24,.84);animation:softin .5s ease both}
+.egg[hidden]{display:none}
+.egg-card{margin:auto;max-width:440px;width:100%;background:linear-gradient(180deg,#2d1840,#1d1033);border:1.5px solid var(--lantern);border-radius:20px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.egg-card h2{font-size:1.5rem}
+.egg-prize{font-family:var(--display);color:var(--blossom);font-size:1.1rem}
+.star{position:absolute;right:8px;bottom:6px;background:none;border:0;padding:10px;line-height:0;border-radius:50%;animation:twinkle 3.2s ease-in-out infinite}
+.star svg{width:24px;height:24px;fill:var(--lantern)}
+.star:hover{filter:brightness(1.3)}
+.nextep{position:relative}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.egg.warm{background:radial-gradient(circle at 50% 35%,rgba(255,196,120,.18),transparent 60%),rgba(8,4,16,.94);transition:background 1.2s ease}
+.story-card.warm{background:linear-gradient(180deg,#3a2046,#2a1636);box-shadow:0 0 60px rgba(255,200,120,.18)}
+.story-card .story-p{animation:softin .9s ease both}
+.story-card .story-q{font-family:var(--display);font-size:1.2rem;line-height:1.6;color:var(--lantern);border-left:3px solid var(--lantern);padding-left:16px;margin:0 0 1em}
+.story-card .pd{font-size:.8rem;color:var(--muted)}
+.story-card .actions{margin-top:20px}
+.orn-wrap{margin:0 0 10px;line-height:0}
+.orn{width:56px;height:56px}
+.orn-star{fill:var(--lantern);animation:twinkle 2.8s ease-in-out infinite,softin 1s ease both}
+.orn-heart{fill:var(--blossom);animation:heartin 2.2s ease both}
+@keyframes heartin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.orn-flower .pt{fill:var(--blossom);transform-box:fill-box;transform-origin:50% 100%;animation:bloom 1.6s ease both}
+.orn-flower g:nth-child(2) .pt{animation-delay:.15s}.orn-flower g:nth-child(3) .pt{animation-delay:.3s}.orn-flower g:nth-child(4) .pt{animation-delay:.45s}.orn-flower g:nth-child(5) .pt{animation-delay:.6s}
+.orn-flower .core{fill:var(--lantern);animation:softin 1.6s ease .9s both}
+@keyframes bloom{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}
+.lights{position:fixed;inset:0;pointer-events:none}
+.lights i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--lantern);opacity:0}
+.egg.warm .lights i{animation:glow 3.4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:0}50%{opacity:.85}}
+</style>
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+<main>
+  <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <!-- Escena 0: apertura -->
+  <section class="scene" id="s-intro" aria-labelledby="t-intro">
+  <style>
+    .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.7;background:rgba(10,6,24,.6);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 26px;overflow-x:auto;white-space:pre;color:#e6dcf5;min-height:7.6em}
+    .code .k{color:var(--blossom)} .code .s{color:var(--lantern)} .code .c{color:#8f84a8}
+    .caret{display:inline-block;width:.55em;height:1em;background:var(--lantern);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .msg{border-left:3px solid var(--blossom);padding:2px 0 2px 18px;margin:0 0 8px}
+    .msg p{font-family:var(--display);font-size:1.12rem;line-height:1.7}
+    .sign{font-family:var(--display);color:var(--blossom);margin-top:1.2em}
+  </style>
+    <p class="eyebrow">Episodio 1 · Una invitación</p>
+    <h1 id="t-intro">Hola, Luz.</h1>
+    <pre class="code" id="code" aria-label="Fragmento de código: si Luz quiere, hay cita; si no, sin presión."></pre>
+    <div class="msg">
+      <p>Desde que nos conocimos en la prepa han pasado muchas cosas, pero hay personas que, por alguna razón, siempre recuerdas con una sonrisa.</p>
+      <p>Tú eres una de ellas.</p>
+      <p>Hace tiempo nos quedó pendiente una salida y pensé que, si iba a volver a invitarte, esta vez podía hacerlo de una manera un poquito más original.</p>
+      <p>Así que hice esto para ti.</p>
+      <p>No prometo un episodio digno de Netflix, pero sí una buena conversación, algunas risas y probablemente un postre.</p>
+      <p>¿Te animas a descubrir el siguiente capítulo?</p>
+      <p class="sign">Erik</p>
+    </div>
+    <div class="actions"><button class="btn" id="start" type="button">Empezar el capítulo →</button></div>
+  </section>
+
+  <!-- Escena 1: momento -->
+  <section class="scene" id="s-momento" hidden aria-labelledby="t-momento">
+  <style>
+    .opts{display:grid;gap:12px;margin:22px 0 0;padding:0;border:0}
+    .opt{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .2s, background .2s, transform .15s}
+    .opt:hover{transform:translateY(-1px);border-color:var(--blossom)}
+    .opt[aria-pressed="true"]{border-color:var(--lantern);background:rgba(255,217,142,.12)}
+    .opt svg{flex:none;width:36px;height:36px;stroke:var(--lantern);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .opt b{display:block;font-family:var(--display);font-size:1.15rem}
+    .opt span.d{display:block;color:var(--muted);font-size:.9rem}
+    .txt{width:100%;margin-top:12px;background:rgba(10,6,24,.5);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mist);font:inherit}
+    .txt::placeholder{color:#8f84a8}
+    .joke{margin:-2px 4px 0;padding:0 0 0 14px;border-left:2px solid var(--lantern);font-size:.92rem;color:var(--lantern);animation:softin 0.7s ease both}
+  </style>
+    <p class="eyebrow">Escena 1 de 4</p>
+    <h2 id="t-momento">¿En qué momento empieza nuestro capítulo?</h2>
+    <p class="muted">Hay historias que empiezan con café, otras con un atardecer y algunas con las luces de la ciudad.</p>
+    <div class="opts" role="group" aria-label="Momento del día" data-group="momento">
+      <button class="opt" type="button" data-v="Mañana" aria-pressed="false">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 26h28M9 26a9 9 0 0 1 18 0M18 8v4M7 14l3 3M29 14l-3 3"/></svg>
+        <div><b>Mañana</b><span class="d">Un café, algo rico y todo el día por delante.</span></div></button>
+      <button class="opt" type="button" data-v="Tarde" aria-pressed="false">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="6"/><path d="M18 4v4M18 28v4M4 18h4M28 18h4M8 8l3 3M25 25l3 3M28 8l-3 3M11 25l-3 3"/></svg>
+        <div><b>Tarde</b><span class="d">Sin prisas, con tiempo para caminar y platicar.</span></div></button>
+      <button class="opt" type="button" data-v="Noche" aria-pressed="false">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M26 22A11 11 0 0 1 14 8a11 11 0 1 0 12 14z"/></svg>
+        <div><b>Noche</b><span class="d">Luces bonitas, buena conversación y quizá un postre.</span></div></button>
+    </div>
+    <div class="actions"><button class="btn ghost back" type="button">Atrás</button><button class="btn next" type="button" disabled>Siguiente</button></div>
+  </section>
+
+  <!-- Escena 2: lugar -->
+  <section class="scene" id="s-lugar" hidden aria-labelledby="t-lugar">
+    <p class="eyebrow">Escena 2 de 4</p>
+    <h2 id="t-lugar">¿Dónde sucede este capítulo?</h2>
+    <p class="muted">Por la distancia no te preocupes. Yo me muevo.</p>
+    <div class="opts" role="group" aria-label="Lugar" data-group="lugar">
+      <button class="opt" type="button" data-v="Metepec" aria-pressed="false"><div><b><span aria-hidden="true">📍</span> Metepec</b><span class="d">Algo tranquilo, cerquita y sin complicaciones.</span></div></button>
+      <button class="opt" type="button" data-v="Toluca" aria-pressed="false"><div><b><span aria-hidden="true">☕</span> Toluca</b><span class="d">Un café, una caminata y buena compañía.</span></div></button>
+      <button class="opt" type="button" data-v="CDMX" aria-pressed="false"><div><b><span aria-hidden="true">🌆</span> CDMX</b><span class="d">Una ciudad enorme y muchas posibilidades.</span></div></button>
+      <button class="opt" type="button" data-v="Otro" aria-pressed="false"><div><b><span aria-hidden="true">✨</span> Otro lugar</b><span class="d">¿Tienes algún sitio en mente? Te leo.</span></div></button>
+    </div>
+    <input class="txt" id="lugar-otro" type="text" maxlength="80" placeholder="¿A dónde te gustaría ir?" aria-label="Otro lugar" hidden>
+    <div class="actions"><button class="btn ghost back" type="button">Atrás</button><button class="btn next" type="button" disabled>Siguiente</button></div>
+  </section>
+
+  <!-- Escena 3: actividad -->
+  <section class="scene" id="s-actividad" hidden aria-labelledby="t-actividad">
+    <p class="eyebrow">Escena 3 de 4</p>
+    <h2 id="t-actividad">¿Qué hacemos en nuestro próximo capítulo?</h2>
+    <p class="muted">La historia todavía no está escrita. Tú eliges cómo empieza.</p>
+    <div class="opts" role="group" aria-label="Actividad" data-group="actividad">
+      <button class="opt" type="button" data-v="La obra que nos debemos" aria-pressed="false"><div><b><span aria-hidden="true">🎭</span> La obra que nos debemos</b><span class="d">Porque hay planes que merecen una segunda oportunidad.</span></div></button>
+      <button class="opt" type="button" data-v="Un museo y algo rico después" aria-pressed="false"><div><b><span aria-hidden="true">🖼️</span> Un museo y algo rico después</b><span class="d">Caminar, descubrir cosas y terminar con un buen postre.</span></div></button>
+      <button class="opt" type="button" data-v="Sorpréndeme, Erik" aria-pressed="false"><div><b><span aria-hidden="true">✨</span> Sorpréndeme, Erik</b><span class="d">Tú eliges el día y yo me encargo de encontrar un buen plan.</span></div></button>
+      <p class="joke" id="joke" role="status" hidden>Confía en mí. Prometo que la sorpresa no será otra encuesta de cuatro preguntas. 😌</p>
+      <button class="opt" type="button" data-v="Idea" aria-pressed="false"><div><b><span aria-hidden="true">💌</span> Tengo una idea mejor</b><span class="d">Esta vez quiero proponer algo yo.</span></div></button>
+    </div>
+    <input class="txt" id="act-otra" type="text" maxlength="100" placeholder="Cuéntame tu idea" aria-label="Tu idea para la cita" required hidden>
+    <div class="actions"><button class="btn ghost back" type="button">Atrás</button><button class="btn next" type="button" disabled>Siguiente</button></div>
+  </section>
+
+  <!-- Escena 4: la pregunta -->
+  <section class="scene" id="s-pregunta" hidden aria-labelledby="t-pregunta">
+  <style>
+    .alert{border:1.5px solid var(--lantern);border-radius:18px;background:rgba(10,6,24,.55);padding:20px 20px 8px;margin:6px 0 0}
+    .alert .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--lantern);color:#3a2a06;border-radius:6px;padding:3px 8px;margin-bottom:12px}
+    .alert h2{margin-bottom:.3em}
+    .rows{margin:14px 0 6px;font-size:.92rem}
+    .rows div{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed rgba(255,255,255,.16);padding:8px 0}
+    .rows dt{color:var(--muted)} .rows dd{margin:0;text-align:right;font-weight:600}
+    .ok{color:#9be7b5}
+    .decide{position:relative;height:176px;margin:6px 0 0}
+    .decide .btn{position:absolute;top:18px}
+    #yes{left:0}
+    #no{right:0;max-width:100%;white-space:normal;line-height:1.25;text-align:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+    #no.flash{animation:flash .6s ease-out}
+    @keyframes flash{from{box-shadow:0 0 0 0 rgba(255,217,142,.8)}to{box-shadow:0 0 0 14px rgba(255,217,142,0)}}
+    #quiet{display:block;margin:14px auto 0}
+  </style>
+    <p class="eyebrow">Escena 4 de 4</p>
+    <div class="alert" role="group" aria-labelledby="t-pregunta">
+      <span class="tag">Solicitud pendiente de aprobación</span>
+      <h2 id="t-pregunta">¿Quieres salir conmigo, Luz?</h2>
+      <dl class="rows">
+        <div><dt>Solicitante</dt><dd>Erik</dd></div>
+        <div><dt>Verificación de identidad</dt><dd class="ok">Nos conocemos desde la prepa</dd></div>
+        <div><dt>Concepto</dt><dd>Una cita</dd></div>
+        <div><dt>Riesgo de fraude</dt><dd class="ok">0 %, lo revisé dos veces</dd></div>
+      </dl>
+      <div class="decide">
+        <button class="btn" id="yes" type="button">Aprobar</button>
+        <button class="btn ghost" id="no" type="button">Rechazar</button>
+      </div>
+    </div>
+    <button class="link" id="quiet" type="button">Prefiero no, gracias</button>
+    <div class="actions"><button class="btn ghost back" type="button">Atrás</button></div>
+  </section>
+
+  <!-- Escena 5: aprobado -->
+  <section class="scene" id="s-final" hidden aria-labelledby="t-final">
+  <style>
+    .ticket{background:rgba(255,255,255,.07);border:1.5px solid var(--blossom);border-radius:18px;padding:22px 20px;margin:18px 0 0;position:relative}
+    .stamp{position:absolute;top:16px;right:16px;border:2px solid #9be7b5;color:#9be7b5;border-radius:8px;padding:2px 10px;font-weight:700;letter-spacing:.14em;font-size:.78rem;transform:rotate(6deg)}
+    .ticket h3{font-family:var(--display);margin:0 0 10px;font-size:1.25rem}
+    .field{display:block;margin-top:16px;font-size:.9rem;color:var(--muted)}
+    .field .txt{margin-top:6px}
+    textarea.txt{resize:vertical;min-height:70px}
+    .share{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    a.btn{text-decoration:none}
+    #copied{min-height:1.4em;margin-top:10px;color:var(--lantern);font-size:.92rem}
+    .nextep{margin-top:28px;padding:16px 18px;border-left:3px solid var(--lantern);background:rgba(255,217,142,.07);border-radius:0 12px 12px 0}
+    .nextep .eyebrow{margin-bottom:.2em}
+    .nextep .ep{font-family:var(--display);font-size:1.3rem;margin:0 0 .3em}
+    .nextep .muted{margin:0}
+    .soon{margin:.9em 0 0;font-family:var(--display);color:var(--blossom);animation:softin 1.6s ease 1.2s both}
+    @keyframes softin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .label{margin-top:18px;border:2px solid var(--mist);border-radius:8px;padding:12px 14px;background:rgba(10,6,24,.4)}
+    .label legend{font-family:var(--display);font-weight:700;font-size:1.05rem;padding:0 8px;color:var(--mist)}
+    .label .small{font-size:.8rem;color:var(--muted);margin:0 0 10px;max-width:none}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:8px 14px;font-size:.9rem;min-height:40px;text-transform:capitalize;transition:border-color .2s, background .2s}
+    .chip:hover{border-color:var(--blossom)}
+    .chip[aria-pressed="true"]{border-color:var(--lantern);background:rgba(255,217,142,.16);font-weight:700}
+  </style>
+    <p class="eyebrow">Capítulo cerrado</p>
+    <h2 id="t-final">Aprobado. Gracias, Luz.</h2>
+    <p>No sé cómo explicar lo contento que estoy. Ya solo falta ponernos de acuerdo en el día.</p>
+    <div class="ticket">
+      <span class="stamp">APROBADO</span>
+      <h3>Resumen de la cita</h3>
+      <dl class="rows" id="resumen"></dl>
+      <fieldset class="label">
+        <legend>Fecha de consumo preferente</legend>
+        <p class="small">Ingredientes: una persona con ganas y otra con nervios. Puede contener risas. Elige los días que te acomodan, puedes marcar varios.</p>
+        <div class="chips" id="chips" role="group" aria-label="Días disponibles"></div>
+      </fieldset>
+      <label class="field" for="dia">Otro día u horario (opcional)
+        <input class="txt" id="dia" type="text" maxlength="60" placeholder="Por ejemplo: después del 10 de enero"></label>
+      <label class="field" for="nota">Algo que quieras agregar (opcional)
+        <textarea class="txt" id="nota" maxlength="240" placeholder="Lo que quieras decirme"></textarea></label>
+    </div>
+    <div class="share">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviarme mi respuesta por WhatsApp</a>
+      <button class="btn ghost" id="copy" type="button">Copiar respuesta</button>
+    </div>
+    <div id="copied" role="status"></div>
+    <div class="nextep">
+      <p class="eyebrow">Próximo episodio</p>
+      <p class="ep">La cita</p>
+      <p class="muted">Prometo menos peleas escolares que en Así aprenderás y más postre.</p>
+      <p class="soon">Continuará... si tú quieres. 💜</p>
+    <button class="star" id="star" type="button" aria-label="Hay algo más. Toca la estrella."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.2 14.8L44 24l-14.8 5.2L24 44l-5.2-14.8L4 24l14.8-5.2z"/></svg></button>
+    </div>
+    <textarea class="txt" id="fallback" readonly hidden aria-label="Respuesta para copiar"></textarea>
+  </section>
+
+  <!-- Escena de salida amable -->
+  <section class="scene" id="s-no" hidden aria-labelledby="t-no">
+    <p class="eyebrow">Capítulo cerrado</p>
+    <h2 id="t-no">Gracias por leerlo, Luz.</h2>
+    <p>Lo entiendo y no hay problema. Me da gusto haberte escrito y que te hayas tomado el tiempo de ver esto.</p>
+    <p>Te deseo lo mejor, de verdad.</p>
+    <div class="actions"><button class="btn ghost" id="reconsider" type="button">Volver a la solicitud</button></div>
+  </section>
+</main>
+
+<div class="egg" id="egg" role="dialog" aria-modal="true" aria-labelledby="egg-t" hidden>
+  <div class="egg-card">
+    <p class="eyebrow">Escena post-créditos</p>
+    <h2 id="egg-t">Encontraste el huevo de pascua 🥚</h2>
+    <p><strong>Alerta de seguridad:</strong> se detectó una curiosidad inusual en esta página.</p>
+    <p>Tras una revisión de fraude exhaustiva, el resultado es: persona confiable, con ojo de detective y excelente gusto en series. Aprobada.</p>
+    <p class="egg-prize">Premio: un postre extra, elegido por ti.</p>
+    <button class="btn" id="egg-close" type="button">Cerrar</button>
+  </div>
+</div>
+
+<div class="egg" id="story" role="dialog" aria-modal="true" aria-labelledby="story-t" hidden>
+  <div class="egg-card story-card" id="story-card"></div>
+  <div class="lights" aria-hidden="true"><i style="left:8%;top:14%;animation-delay:0s"></i><i style="left:86%;top:10%;animation-delay:.8s"></i><i style="left:20%;top:78%;animation-delay:1.6s"></i><i style="left:92%;top:62%;animation-delay:2.2s"></i><i style="left:50%;top:6%;animation-delay:1.1s"></i><i style="left:6%;top:48%;animation-delay:2.6s"></i><i style="left:74%;top:88%;animation-delay:.4s"></i><i style="left:38%;top:94%;animation-delay:1.9s"></i></div>
+</div>
+
+<script>
+(function(){
+  /* Si pones tu número aquí (con lada, sin signos, ej. 5217221234567), el botón abre tu chat directo. */
+  var WHATSAPP = "527293381445";
+
+  var state = {momento:"",lugar:"",actividad:""};
+  var order = ["s-intro","s-momento","s-lugar","s-actividad","s-pregunta","s-final"];
+  var current = "s-intro";
+  var bars = document.querySelectorAll("#progress i");
+
+  function show(id){
+    document.querySelectorAll(".scene").forEach(function(s){ s.hidden = (s.id !== id); });
+    current = id;
+    var step = order.indexOf(id);
+    bars.forEach(function(b,i){ b.classList.toggle("on", step > 0 && i < step); });
+    if(id === "s-final") buildSummary();
+    window.scrollTo({top:0,behavior:"smooth"});
+    var h = document.querySelector("#"+id+" h1, #"+id+" h2");
+    if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+  }
+  function go(delta){ show(order[order.indexOf(current)+delta]); }
+
+  /* Código que se escribe solo */
+  var lines = [
+    '<span class="c">// compilé esto para ti</span>',
+    '<span class="k">function</span> invitar(luz) {',
+    '  <span class="k">if</span> (luz.quiere) <span class="k">return</span> <span class="s">"una cita"</span>;',
+    '  <span class="k">return</span> <span class="s">"sin presión"</span>;',
+    '}'
+  ];
+  var codeEl = document.getElementById("code");
+  var plain = lines.join("\n");
+  codeEl.innerHTML = plain + '<span class="caret"></span>';
+
+  /* Opciones */
+  document.querySelectorAll(".opts").forEach(function(group){
+    var key = group.getAttribute("data-group");
+    var scene = group.closest(".scene");
+    var next = scene.querySelector(".next");
+    var extra = scene.querySelector(".txt");
+    function refresh(){
+      var needsText = (state[key] === "Otro" || state[key] === "Idea");
+      if(extra){ extra.hidden = !needsText; }
+      var ok = !!state[key] && (!needsText || (extra && extra.value.trim().length > 0));
+      next.disabled = !ok;
+    }
+    group.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state[key] = btn.getAttribute("data-v");
+        group.querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === btn)); });
+        refresh();
+        var jk = document.getElementById("joke");
+        if(jk && key === "actividad"){ jk.hidden = (state.actividad !== "Sorpréndeme, Erik"); }
+        if(extra && !extra.hidden){ extra.focus(); }
+      });
+    });
+    if(extra){ extra.addEventListener("input", refresh); }
+    next.addEventListener("click", function(){ go(1); });
+  });
+  document.querySelectorAll(".back").forEach(function(b){ b.addEventListener("click", function(){ go(-1); }); });
+  document.getElementById("start").addEventListener("click", function(){ go(1); });
+  /* Botón "Rechazar" que se escapa */
+  var yes = document.getElementById("yes"), no = document.getElementById("no");
+  var dodges = 0, MAX = 4;
+  var LABELS = ["¿Segura? 👀","¿Ni por un postre? 🍰","Última revisión de fraude 🔍","Ok, ya: aprobar 💗"];
+  function dodge(){
+    dodges++;
+    no.textContent = LABELS[dodges-1];
+    no.classList.remove("flash"); void no.offsetWidth; no.classList.add("flash");
+    if(dodges >= MAX){
+      no.classList.remove("ghost");
+      no.style.transform = "none";
+      no.style.top = "84px";
+      return;
+    }
+    var box = no.parentElement.getBoundingClientRect();
+    var maxX = Math.max(0, box.width - no.offsetWidth - 8);
+    var maxY = Math.max(50, box.height - no.offsetHeight - 22);
+    var x = -Math.random()*maxX;
+    var y = 50 + Math.random()*(maxY-50);
+    no.style.transform = "translate("+x.toFixed(0)+"px,"+y.toFixed(0)+"px)";
+  }
+  no.addEventListener("click", function(){ if(dodges < MAX){ dodge(); } else { approve(); } });
+  yes.addEventListener("click", approve);
+  function approve(){ show("s-final"); burst(); }
+  document.getElementById("quiet").addEventListener("click", function(){ show("s-no"); });
+  document.getElementById("reconsider").addEventListener("click", function(){ show("s-pregunta"); });
+
+  /* Resumen y mensaje */
+  function val(key){
+    if(key === "lugar" && state.lugar === "Otro"){ return document.getElementById("lugar-otro").value.trim(); }
+    if(key === "actividad" && state.actividad === "Idea"){ return "Mi propuesta: " + document.getElementById("act-otra").value.trim(); }
+    return state[key];
+  }
+  function buildSummary(){
+    var rows = [["Momento",val("momento")],["Lugar",val("lugar")],["Actividad",val("actividad")]];
+    var dl = document.getElementById("resumen");
+    dl.innerHTML = "";
+    rows.forEach(function(r){
+      var d = document.createElement("div");
+      var t = document.createElement("dt"); t.textContent = r[0];
+      var v = document.createElement("dd"); v.textContent = r[1];
+      d.appendChild(t); d.appendChild(v); dl.appendChild(d);
+    });
+    refreshShare();
+  }
+  function message(){
+    var m = "Hola Erik, vi tu invitación y mi respuesta es sí: quiero salir contigo.\n\n" +
+      "Momento: " + val("momento") + "\nLugar: " + val("lugar") + "\nActividad: " + val("actividad");
+    var dia = document.getElementById("dia").value.trim();
+    var nota = document.getElementById("nota").value.trim();
+    var dias = Array.prototype.map.call(document.querySelectorAll("#chips .chip[aria-pressed='true']"), function(c){ return c.textContent; });
+    if(dia){ dias.push(dia); }
+    if(dias.length){ m += "\nDías que me acomodan: " + dias.join(", "); }
+    if(nota){ m += "\n\n" + nota; }
+    if(eggFound){ m += "\n\nP. D.: encontré el huevo de pascua 🥚 y me debes un postre extra."; }
+    if(storyRead){ m += (eggFound ? "\n" : "\n\n") + "P. D. 2: leí tu historia secreta."; }
+    return m;
+  }
+  function refreshShare(){
+    var base = WHATSAPP ? "https://wa.me/" + WHATSAPP : "https://wa.me/";
+    document.getElementById("wa").href = base + "?text=" + encodeURIComponent(message());
+  }
+  /* Días sugeridos: viernes, sábado y domingo de las próximas 4 semanas */
+  (function(){
+    var box = document.getElementById("chips"), d = new Date();
+    d.setHours(12,0,0,0);
+    for(var i=1;i<=28;i++){
+      var x = new Date(d.getTime() + i*86400000), wd = x.getDay();
+      if(wd === 5 || wd === 6 || wd === 0){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
+        b.textContent = x.toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+        b.addEventListener("click", function(){
+          this.setAttribute("aria-pressed", String(this.getAttribute("aria-pressed") !== "true"));
+          refreshShare();
+        });
+        box.appendChild(b);
+      }
+    }
+  })();
+  document.getElementById("dia").addEventListener("input", refreshShare);
+  document.getElementById("nota").addEventListener("input", refreshShare);
+  document.getElementById("copy").addEventListener("click", function(){
+    var msg = message(), out = document.getElementById("copied"), fb = document.getElementById("fallback");
+    function manual(){ fb.value = msg; fb.hidden = false; fb.select(); out.textContent = "Cópialo desde aquí y mándamelo por donde te quede mejor."; }
+    try{
+      navigator.clipboard.writeText(msg).then(function(){ out.textContent = "Copiado. Ya solo pégalo en un mensaje."; }, manual);
+    }catch(e){ manual(); }
+  });
+
+  /* Pétalos */
+  var cv = document.getElementById("petals"), cx = cv.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W, H, petals = [], bursts = [];
+  function size(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  window.addEventListener("resize", size); size();
+  function mk(y, burst){
+    return {x:Math.random()*W, y:y, r:5+Math.random()*7, vy:.4+Math.random()*.9, vx:-.3+Math.random()*.6,
+            rot:Math.random()*6, vr:-.02+Math.random()*.04, a:.35+Math.random()*.4, burst:!!burst, life:1};
+  }
+  for(var i=0;i<26;i++){ petals.push(mk(Math.random()*H)); }
+  function drawPetal(p){
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.globalAlpha = p.a*p.life;
+    cx.fillStyle = "#ffa8c0"; cx.beginPath();
+    cx.moveTo(0,-p.r); cx.bezierCurveTo(p.r,-p.r*.6,p.r*.8,p.r*.8,0,p.r); cx.bezierCurveTo(-p.r*.8,p.r*.8,-p.r,-p.r*.6,0,-p.r);
+    cx.fill(); cx.restore();
+  }
+  function tick(){
+    cx.clearRect(0,0,W,H);
+    petals.forEach(function(p){
+      if(!reduce){ p.y += p.vy; p.x += p.vx + Math.sin(p.y/60)*.4; p.rot += p.vr; }
+      if(p.burst){ p.life -= .006; p.vy += .01; }
+      if(p.y > H+20 || p.life <= 0){ if(p.burst){ p.dead = true; } else { p.y = -20; p.x = Math.random()*W; } }
+      drawPetal(p);
+    });
+    petals = petals.filter(function(p){ return !p.dead; });
+    requestAnimationFrame(tick);
+  }
+  function burst(){
+    if(reduce){ return; }
+    for(var i=0;i<60;i++){ var p = mk(H*.35 + Math.random()*40, true); p.x = W/2 + (Math.random()-.5)*200; p.vy = -2 + Math.random()*2; p.vx = (Math.random()-.5)*5; p.r = 6+Math.random()*8; p.a = .8; petals.push(p); }
+  }
+  /* Huevo de pascua: tocar 5 veces "Hola, Luz." o el código Konami */
+  var egg = document.getElementById("egg"), eggFound = false, lastFocus = null;
+  function openEgg(){
+    if(!egg.hidden){ return; }
+    eggFound = true; lastFocus = document.activeElement; egg.hidden = false;
+    document.getElementById("egg-close").focus();
+    burst(); setTimeout(burst,350); setTimeout(burst,700);
+    try{ refreshShare(); }catch(e){}
+  }
+  function closeEgg(){ egg.hidden = true; if(lastFocus && lastFocus.focus){ lastFocus.focus(); } }
+  document.getElementById("egg-close").addEventListener("click", closeEgg);
+  egg.addEventListener("click", function(e){ if(e.target === egg){ closeEgg(); } });
+  var taps = 0, tapTimer = null;
+  document.getElementById("t-intro").addEventListener("click", function(){
+    taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function(){ taps = 0; }, 2500);
+    if(taps >= 5){ taps = 0; openEgg(); }
+  });
+  var KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"], kpos = 0;
+  document.addEventListener("keydown", function(e){
+    if(!document.getElementById("story").hidden){ return; }
+    if(!egg.hidden){
+      if(e.key === "Escape"){ closeEgg(); } else if(e.key === "Tab"){ e.preventDefault(); document.getElementById("egg-close").focus(); }
+      return;
+    }
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kpos = (k === KONAMI[kpos]) ? kpos + 1 : (k === KONAMI[0] ? 1 : 0);
+    if(kpos === KONAMI.length){ kpos = 0; openEgg(); }
+  });
+  try{ console.log("%cHola. Sí, la hice a mano. Pista: toca 5 veces su nombre, o prueba ↑ ↑ ↓ ↓ ← → ← → B A.", "color:#ffa8c0;font-size:13px"); }catch(e){}
+  /* Historia secreta: estrella en la pantalla de aprobación */
+  var story = document.getElementById("story"), scard = document.getElementById("story-card"), storyRead = false, sFocus = null;
+  function petal(a){ return '<g transform="rotate('+a+' 24 24)"><ellipse class="pt" cx="24" cy="14" rx="5.5" ry="10"/></g>'; }
+  var ORN = {
+    star:'<svg class="orn orn-star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.2 14.8L44 24l-14.8 5.2L24 44l-5.2-14.8L4 24l14.8-5.2z"/></svg>',
+    heart:'<svg class="orn orn-heart" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S6 30 6 17.5C6 11 11 7 16 7c3.5 0 6.4 2 8 5 1.6-3 4.5-5 8-5 5 0 10 4 10 10.5C42 30 24 41 24 41z"/></svg>',
+    flower:'<svg class="orn orn-flower" viewBox="0 0 48 48" aria-hidden="true">'+petal(0)+petal(72)+petal(144)+petal(216)+petal(288)+'<circle class="core" cx="24" cy="24" r="4"/></svg>'
+  };
+  var CH = [
+    {kind:"intro", eyebrow:"El capítulo que comenzó antes de esta invitación", title:"Has desbloqueado una historia secreta", ps:["«Algunas historias comienzan mucho antes de que nos demos cuenta...»","Una pequeña historia escondida entre líneas."], btn:"Abrir la historia →"},
+    {orn:"star", eyebrow:"Capítulo I", title:"Una mirada desde el segundo piso", ps:["Hay algo que probablemente nunca te conté...","La primera vez que te vi fue desde el segundo piso de la prepa.","Recuerdo que me pareciste tan bonita que pensé: «Tengo que encontrar la manera de hablar con ella».","Y bueno, de alguna manera lo conseguí.","Lo que no imaginaba entonces era que terminaríamos compartiendo momentos que, incluso después de tanto tiempo, seguiría recordando con una sonrisa."], btn:"Continuar la historia →"},
+    {orn:"heart", eyebrow:"Capítulo II", title:"Un pasillo, dos personas y un recuerdo", ps:["Hay un momento de la prepa que todavía recuerdo con muchísimo cariño.","Estábamos sentados en aquel pasillo, platicando, cuando de pronto te acercaste un poquito... y yo también.","Y así, casi sin decir nada, nos dimos nuestro primer beso.","No sé si tú todavía lo recuerdes, pero para mí fue uno de esos momentos bonitos que se quedan guardados sin que uno se dé cuenta.","Y aunque han pasado tantos años, todavía me hace sonreír recordarlo."], btn:"Hay algo más que quiero contarte →"},
+    {orn:"flower", eyebrow:"Capítulo III", title:"Lo bonito de volver a coincidir", ps:["Desde aquellos días han pasado muchas cosas.","El tiempo siguió su curso, nuestros caminos tomaron rumbos diferentes y cada uno vivió su propia historia.","Seguramente ya no somos las mismas personas que se conocieron en aquellos pasillos.","Y ¿sabes qué? Eso también me parece bonito.","Porque aunque guardo con mucho cariño los recuerdos de aquella época, también me da ilusión descubrir quién eres hoy.","Conocer tus nuevas historias, saber qué cosas te hacen sonreír, qué te apasiona y todas esas pequeñas cosas que hacen que seas tú.","Sin prisas, sin expectativas y sin querer adelantar capítulos.","Simplemente con ganas de volver a coincidir contigo."], btn:"Descubrir el último secreto"},
+    {kind:"epilogue", eyebrow:"Epílogo", title:"Una historia por descubrir", quote:"«Esta vez no quiero imaginar cómo habría sido nuestra historia. Prefiero descubrir cómo podría ser conocernos otra vez.»", ps:["Y si la vida nos regala la oportunidad de escribir un nuevo capítulo, me encantaría descubrirlo contigo."], pd:"P. D. Si llegaste hasta aquí, acabas de descubrir uno de los secretos mejor guardados de esta invitación.", btn:"Volver a nuestra invitación"}
+  ];
+  function renderStory(i){
+    var c = CH[i], last = (i === CH.length - 1);
+    scard.innerHTML = "";
+    scard.className = "egg-card story-card" + (c.kind === "epilogue" ? " warm" : "");
+    story.classList.toggle("warm", c.kind === "epilogue");
+    function add(tag, cls, txt, id){ var n = document.createElement(tag); if(cls){ n.className = cls; } if(txt){ n.textContent = txt; } if(id){ n.id = id; } scard.appendChild(n); return n; }
+    if(c.orn){ var w = add("div","orn-wrap"); w.innerHTML = ORN[c.orn]; }
+    add("p","eyebrow",c.eyebrow);
+    var h = add("h2",null,c.title,"story-t"); h.setAttribute("tabindex","-1");
+    var d = 0;
+    function delay(n){ n.style.animationDelay = (d*0.45)+"s"; d++; }
+    if(c.quote){ delay(add("p","story-q",c.quote)); }
+    c.ps.forEach(function(t){ delay(add("p","story-p",t)); });
+    if(c.pd){ var pd = add("p","pd story-p",c.pd); delay(pd); }
+    var act = add("div","actions");
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "story-next"; b.textContent = c.btn; act.appendChild(b);
+    b.addEventListener("click", function(){ if(last){ closeStory(); } else { renderStory(i+1); } });
+    if(!last){
+      var x = document.createElement("button"); x.type = "button"; x.className = "link"; x.textContent = "Cerrar"; x.addEventListener("click", closeStory); act.appendChild(x);
+    } else { storyRead = true; try{ refreshShare(); }catch(e){} }
+    story.scrollTop = 0; b.focus({preventScroll:true});
+  }
+  function openStory(){ sFocus = document.activeElement; story.hidden = false; renderStory(0); }
+  function closeStory(){ story.hidden = true; story.classList.remove("warm"); if(sFocus && sFocus.focus){ sFocus.focus(); } }
+  document.getElementById("star").addEventListener("click", openStory);
+  document.addEventListener("keydown", function(e){
+    if(story.hidden){ return; }
+    if(e.key === "Escape"){ closeStory(); }
+    else if(e.key === "Tab"){
+      var f = scard.querySelectorAll("button"); if(!f.length){ return; }
+      var first = f[0], lastB = f[f.length-1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); lastB.focus(); }
+      else if(!e.shiftKey && document.activeElement === lastB){ e.preventDefault(); first.focus(); }
+    }
+  });
+  tick();
+})();
+</script>
+</body>
+</html>
