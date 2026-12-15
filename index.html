@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Una invitación para Luz</title>
-<meta name="claude:search" content="Página interactiva de invitación a una cita con estética de K-drama nocturno y pétalos cayendo. La persona elige momento del día, ciudad y actividad, y responde una solicitud de aprobación con aire de alerta bancaria. Termina con un resumen que se envía por WhatsApp o se copia. También se conoce como página para pedir una cita.">
+<meta name="claude:search" content="Mi invitación a salir con luz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: una sola columna centrada, una escena por pantalla, como capítulos de un drama. */
 :root{
   --ink:#150f2b; --plum:#2d1840; --blossom:#ffa8c0; --lantern:#ffd98e; --mist:#f1eaf8; --muted:#b9adcc;
   --line:rgba(255,168,192,.28); --card:rgba(255,255,255,.06);
@@ -218,7 +217,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <textarea class="txt" id="nota" maxlength="240" placeholder="Lo que quieras decirme"></textarea></label>
     </div>
     <div class="share">
-      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviarme mi respuesta por WhatsApp</a>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviame tu respuesta por Whats</a>
       <button class="btn ghost" id="copy" type="button">Copiar respuesta</button>
     </div>
     <div id="copied" role="status"></div>
@@ -243,7 +242,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <script>
 (function(){
-  /* Si pones tu número aquí (con lada, sin signos, ej. 5217221234567), el botón abre tu chat directo. */
   var WHATSAPP = "527293381445";
 
   var state = {momento:"",lugar:"",actividad:""};
@@ -263,7 +261,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
   function go(delta){ show(order[order.indexOf(current)+delta]); }
 
-  /* Código que se escribe solo */
   var lines = [
     '<span class="c">// compilé esto para ti</span>',
     '<span class="k">function</span> invitar(luz) {',
@@ -302,7 +299,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
   document.querySelectorAll(".back").forEach(function(b){ b.addEventListener("click", function(){ go(-1); }); });
   document.getElementById("start").addEventListener("click", function(){ go(1); });
-  /* Botón "Rechazar" que se escapa */
   var yes = document.getElementById("yes"), no = document.getElementById("no");
   var dodges = 0, MAX = 4;
   var LABELS = ["¿Segura? 👀","¿Ni por un postre? 🍰","Última revisión de fraude 🔍","Ok, ya: aprobar 💗"];
@@ -362,7 +358,6 @@ button{font:inherit;color:inherit;cursor:pointer}
     var base = WHATSAPP ? "https://wa.me/" + WHATSAPP : "https://wa.me/";
     document.getElementById("wa").href = base + "?text=" + encodeURIComponent(message());
   }
-  /* Días sugeridos: viernes, sábado y domingo de las próximas 4 semanas */
   (function(){
     var box = document.getElementById("chips"), d = new Date();
     d.setHours(12,0,0,0);
